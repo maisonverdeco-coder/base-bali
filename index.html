@@ -11,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#141b3a;--navy2:#0c1128;--ink:#141b3a;--muted:#6b7088;--line:#e3e5ec;--bg:#f5f6f9;--accent:#3b5bdb;--sans:'Montserrat',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
@@ -38,6 +38,7 @@ h1 b,h2 b{font-weight:800}
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s;color:#fff}
 nav.scrolled{background:rgba(12,17,40,.88);backdrop-filter:blur(12px)}
+nav .logo{opacity:0;transition:opacity .3s}nav.scrolled .logo{opacity:1}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
 .logo{font-weight:300;letter-spacing:.45em;font-size:18px}
 .logo small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.35em;opacity:.7}
@@ -95,7 +96,8 @@ nav ul a{opacity:.75}nav ul a:hover{opacity:1}
 
 /* masterplan */
 .mp{min-height:100vh;color:#fff;background:#000 url(assets/masterplan.jpg) center/cover;display:flex;align-items:stretch}
-.mp:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,30,.75),rgba(8,12,30,.1) 40%,rgba(8,12,30,.85))}
+.mp:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,30,.88) 0%,rgba(8,12,30,.35) 45%,rgba(8,12,30,.92) 100%)}
+.mp h2,.mp p,.mp .big,.mp ul{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .mp .wrap{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%}
 .mp .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .big{display:flex;gap:50px}
@@ -189,7 +191,7 @@ nav ul a{opacity:.75}nav ul a:hover{opacity:1}
 
 /* yield */
 .yield{display:grid;grid-template-columns:1fr 1.3fr;gap:70px}
-.ybig{font-size:clamp(56px,8vw,110px);font-weight:200;line-height:1;margin:20px 0}
+.ybig{white-space:nowrap;font-size:clamp(40px,6vw,88px);font-weight:200;line-height:1;margin:20px 0}
 .ybig b{font-weight:600}
 .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
 .scen button{text-align:left;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:20px;background:rgba(255,255,255,.03);color:#fff;cursor:pointer;font-family:var(--sans);transition:.2s}
@@ -236,6 +238,18 @@ form select option{color:#000}
 footer{background:var(--navy2);color:#8f96b8;font-family:var(--mono);font-size:11px;padding:30px 0}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:600px){.wrap{padding:0 20px}section{padding:80px 0}.compare{grid-template-columns:1fr}}
+@media(max-width:860px){
+.hero{min-height:100svh}.hero .wrap{padding-top:110px}
+.facts span:not(:last-child):after{display:none}
+.mp{min-height:auto}.mp .bottom{margin-top:80px}.mp .lists{flex-direction:column;gap:24px}.big{gap:30px}.big div{font-size:48px}
+.scen{grid-template-columns:1fr}
+.kv div div{gap:12px}.kv div div span:last-child{text-align:right}
+.steps{grid-template-columns:1fr}.step{min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+.locgrid .photo,.locgrid .map{min-height:320px}
+.compare{grid-template-columns:1fr 1fr}
+.contact{min-height:auto}
+.scroll{display:none}
+}
 </style>
 </head>
 <body>

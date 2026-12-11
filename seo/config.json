@@ -1,0 +1,57 @@
+{
+ "root": "https://basebalivillas.com/",
+ "langs": [
+  "en",
+  "ru",
+  "pl",
+  "lt",
+  "fr"
+ ],
+ "dirs": [
+  "assets",
+  "presentation"
+ ],
+ "lastmod": "2026-12-11",
+ "sitemap_extra": [
+  "https://basebalivillas.com/llms.txt"
+ ],
+ "extra_head": [
+  "<link rel=\"preload\" as=\"image\" href=\"/assets/hero.jpg\" fetchpriority=\"high\">"
+ ],
+ "strings": {
+  "en": {
+   "title": "Base Villas. Private villas in Uluwatu & Canggu, Bali",
+   "desc": "16 private pool villas in Uluwatu and Canggu, Bali, for living and rental. From $133,500, handover December 2027, projected net yield 11.5–15.2% a year."
+  },
+  "ru": {
+   "title": "Base Villas. Частные виллы в Улувату и Чангу, Бали",
+   "desc": "16 частных вилл с бассейнами в Улувату и Чангу на Бали, для жизни и сдачи в аренду. От $133,500, сдача в декабре 2027, прогнозная чистая доходность 11,5–15,2% в год."
+  },
+  "pl": {
+   "title": "Base Villas. Prywatne wille w Uluwatu i Canggu na Bali",
+   "desc": "16 prywatnych willi z basenami w Uluwatu i Canggu na Bali, do życia i na wynajem. Od $133,500, oddanie w grudniu 2027, prognozowana rentowność netto 11,5–15,2% rocznie."
+  },
+  "lt": {
+   "title": "Base Villas. Privačios vilos Uluvatu ir Čangu, Balyje",
+   "desc": "16 privačių vilų su baseinais Uluvatu ir Čangu, Balyje, gyventi ir nuomoti. Nuo $133,500, perdavimas 2027 m. gruodį, prognozuojamas grynasis pelningumas 11,5–15,2% per metus."
+  },
+  "fr": {
+   "title": "Base Villas. Villas privées à Uluwatu et Canggu, Bali",
+   "desc": "16 villas privées avec piscine à Uluwatu et Canggu, Bali, pour y vivre ou les louer. Dès $133,500, livraison en décembre 2027, rendement net prévisionnel de 11,5–15,2 % par an."
+  }
+ },
+ "patches": [
+  [
+   "const title={en:document.title,k:hash(norm(document.title))};",
+   "const title={en:window.TITLE_EN||document.title,k:hash(norm(window.TITLE_EN||document.title))};"
+  ],
+  [
+   "if(!b)return;apply(b.dataset.l);",
+   "if(!b)return;apply(b.dataset.l);window.__langUrl&&__langUrl(b.dataset.l);"
+  ],
+  [
+   "let l=new URLSearchParams(location.search).get('lang');\n",
+   "let l=new URLSearchParams(location.search).get('lang')||window.PAGE_LANG;\n"
+  ]
+ ]
+}

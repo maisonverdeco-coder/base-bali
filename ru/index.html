@@ -928,7 +928,6 @@ function apply(l){
   document.getElementById('langCur').textContent=l.toUpperCase();
   document.querySelectorAll('.lang-menu button').forEach(b=>b.setAttribute('aria-current',b.dataset.l===l));
   hint();if(typeof calc==='function')calc();if(window.__baseWa)window.__baseWa(l);
-  try{localStorage.setItem('lang',l)}catch(e){}
 }
 window.setLang=apply;
 const box=document.querySelector('.lang'),btn=box.querySelector('.lang-btn'),menu=box.querySelector('.lang-menu');
@@ -939,8 +938,7 @@ menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;apply(b.dataset
 document.addEventListener('click',e=>{if(!box.contains(e.target))open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 let l=new URLSearchParams(location.search).get('lang')||window.PAGE_LANG;
-if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
-if(!l){for(const x of (navigator.languages||[navigator.language||'en'])){const p=String(x).slice(0,2).toLowerCase();if(LANGS.some(y=>y[0]===p)){l=p;break}}}
+// the main page always opens in English; other languages live at /ru/ /pl/ /lt/ /fr/
 apply((l||'en').toLowerCase());
 })();
 </script>
